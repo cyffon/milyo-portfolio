@@ -1,0 +1,45 @@
+---
+const posts = [
+	{
+		title: 'タイトル',
+		excerpt: 'リード文リード文リード文リード文リード文リード文リード文リード文リード文',
+		date: 'yyyy/mm/dd',
+		url: '#',
+	},
+];
+---
+
+<div class="blog" {...Astro.props}>
+	<h2>News <span style="font-size: 0.65em;">(≒ Blog)</span></h2>
+	<h3>Recently Posted</h3>
+
+	<div>
+		{posts.map(({ title, excerpt, date, url }) => (
+			<div class="blog-card">
+				<h4>{title}</h4>
+				<p>{excerpt}</p>
+				<p class="date">{date}</p>
+				<a href={url}>続きを読む</a>
+			</div>
+		))}
+	</div>
+</div>
+
+<style lang="scss">
+	.blog {
+		.blog-card {
+			h4 {
+				margin: 0;
+			}
+			.date {
+				text-align: right;
+				font-size: 0.8em;
+				color: gray;
+			}
+			background: #f5f5f5;
+			padding: 20px;
+			border-radius: 16px;
+			margin: 10px 0;
+		}
+	}
+</style>

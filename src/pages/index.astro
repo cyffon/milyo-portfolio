@@ -1,67 +1,18 @@
 ---
 import Layout from '../layouts/Layout.astro';
 
-// Welcome to Astro! Wondering what to do next? Check out the Astro documentation at https://docs.astro.build
-// Don't want to use any of this? Delete everything in this file, the `assets`, `components`, and `layouts` directories, and start fresh.
+import TitleCard from '../components/TitleCard.astro';
+import Blog from '../components/Blog.astro';
+import Releases from '../components/Releases.astro';
 ---
 
 <Layout>
-	<div class="title-card">
-		<div class="box">
-			<div class="box-content">
-				<div class="icon">
-
-				</div>
-
-				<div class="texts">
-					<h1>Milyo</h1>
-					<p>技術好きなただの一般人。<br>ソフトウェア開発・自宅鯖・動画編集など。</p>
-					<div class="link-list">
-						<ul>
-							<li><a href="#">GitHub</a></li>
-							<li><a href="#">Twitter</a></li>
-							<li><a href="#">Qiita</a></li>
-						</ul>
-					</div>
-				</div>
-			</div>
-		</div>
-	</div>
+	<TitleCard />
 
 	<div class="container">
-		<div class="blog">
-			<h2>News <span style="font-size: 0.65em;">(≒ Blog)</span></h2>
-			<h3>Recently Posted</h3>
+		<Blog />
 
-			<div>
-				<div class="blog-card">
-					<h4>タイトル</h4>
-					<p>リード文リード文リード文リード文リード文リード文リード文リード文リード文</p>
-					<p class="date">yyyy/mm/dd</p>
-					<a href="#">続きを読む</a>
-				</div>
-			</div>
-		</div>
-
-		<div class="releases">
-			<h2>Releases</h2>
-			<div class="box">
-				<div class="release-card">
-					<h3>Discord-Watching-Notifier</h3>
-					<div class="img">
-						
-					</div>
-					<p>ブラウザで視聴中のアニメ・映画などをDiscordのアクティビティに表示します。</p>
-				</div>
-				<div class="release-card">
-					<h3>Premire-Yukkuri-Tools</h3>
-					<div class="img">
-						
-					</div>
-					<p>Premiere Proで、ゆっくり/VOICEVOX/VOICEROID等のボイスと、テロップの同時挿入を実現するエクステンション。</p>
-				</div>
-			</div>
-		</div>
+		<Releases />
 
 		<div class="skills">
 			<div class="skill-card">
@@ -97,57 +48,6 @@ import Layout from '../layouts/Layout.astro';
 	body {
 		color: #333;
 	}
-	.title-card {
-		background: #38699a;
-		padding: 0;
-		color: white;
-		height: 65vh;
-
-		.box {
-			// background: rgba(255, 255, 255, 0.1);
-			margin-left: 5%;
-			padding-top: 10%;
-
-			.box-content {
-				display: block;
-
-				.icon {
-					width: 120px;
-					height: 120px;
-					background: white;
-					border-radius: 50%;
-					margin: 25px 0 15px;
-				}
-
-				.texts {
-					margin-left: 1%;
-
-					h1 {
-						margin: 0;
-						font-size: 2em;
-					}
-
-					p {
-						margin: 0;
-					}
-
-					ul {
-						list-style: none;
-						display: flex;
-						padding: 20px 0;
-						margin: 0;
-						gap: 10px;
-					}
-
-					a {
-						color: white;
-						text-decoration: none;
-					}
-				}
-			}
-		}
-		
-	}
 
 	.container {
 		padding: 50px 0;
@@ -160,57 +60,6 @@ import Layout from '../layouts/Layout.astro';
 			padding: 20px 5%;
 			box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.1);
 			background: #ffffff;
-		}
-	}
-	
-	.blog {
-		.blog-card {
-			h4 {
-				margin: 0;
-			}
-			.date {
-				text-align: right;
-				font-size: 0.8em;
-				color: gray;
-			}
-			background: #f5f5f5;
-			padding: 20px;
-			border-radius: 16px;
-			margin: 10px 0;
-		}
-	}
-
-	.releases {
-		.box {
-			display: flex;
-			flex-direction: column;
-			gap: 20px;
-
-			.release-card {
-				h3 {
-					margin: 0 0 10px 0;
-				}
-				p {
-					// margin: 2px 0;
-				}
-				.date {
-					text-align: right;
-					font-size: 0.8em;
-					color: gray;
-				}
-				background: #f5f5f5;
-				padding: 20px;
-				border-radius: 16px;
-		
-		
-				.img {
-					width: 100%;
-					height: 200px;
-					background: #e0e0e0;
-					border-radius: 16px;
-					margin-bottom: 10px;
-				}
-			}
 		}
 	}
 </style>
