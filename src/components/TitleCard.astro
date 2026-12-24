@@ -1,0 +1,78 @@
+<div class="title-card">
+	<div class="box">
+		<div class="box-content">
+			<div class="icon">
+
+			</div>
+
+			<div class="texts">
+				<h1>Milyo</h1>
+				<p>技術好きなただの一般人。<br>ソフトウェア開発・自宅鯖・動画編集など。</p>
+				<div class="link-list">
+					<ul>
+						<li><a href="https://github.com/cyffon" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+						<li><a href="https://twitter.com/Mi1y0" target="_blank" rel="noopener noreferrer">Twitter</a></li>
+						<li><a href="https://qiita.com/cyffon" target="_blank" rel="noopener noreferrer">Qiita</a></li>
+					</ul>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
+
+<style lang="scss">
+	.title-card {
+		background: url(../assets/title-card-bg.webp ) no-repeat bottom center / cover;
+		padding: 0;
+		color: white;
+		min-height: 65vh;
+		min-height: 65svh;
+
+		.box {
+			box-sizing: border-box;
+			max-width: 72rem;
+			margin-inline: auto;
+			padding: min(10%, 7.2rem) min(5%, 3.6rem) 20px;
+
+			.box-content {
+				display: block;
+
+				.icon {
+					width: 120px;
+					height: 120px;
+					background: white;
+					border-radius: 50%;
+					margin: 25px 0 15px;
+				}
+
+				.texts {
+					margin-left: 1%;
+
+					h1 {
+						margin: 0;
+						font-size: 2em;
+					}
+
+					p {
+						margin: 0;
+					}
+
+					ul {
+						list-style: none;
+						display: flex;
+						flex-wrap: wrap;
+						padding: 20px 0;
+						margin: 0;
+						gap: 10px;
+					}
+
+					a {
+						color: white;
+						text-decoration: none;
+					}
+				}
+			}
+		}
+
+	}
+</style>
