@@ -1,12 +1,12 @@
 ---
 import Layout from '../../layouts/Layout.astro';
-import { getAllBlogs } from '../../libs/microcms';
+import { getAllBlogs, getBlogSlug } from '../../libs/microcms';
 
 export async function getStaticPaths() {
 	const blogs = await getAllBlogs();
-	return blogs.map(({ id, title, content }) => ({
-		params: { slug: id },
-		props: { title, content },
+	return blogs.map((blog) => ({
+		params: { slug: getBlogSlug(blog) },
+		props: { title: blog.title, content: blog.content },
 	}));
 }
 

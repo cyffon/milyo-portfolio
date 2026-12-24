@@ -1,7 +1,7 @@
 ---
-import { getBlogs } from '../libs/microcms';
+import { getBlogs, getBlogSlug } from '../libs/microcms';
 import type { Blog } from '../libs/microcms';
-const res = await getBlogs({ fields: ["id", "title", "updatedAt"] });
+const res = await getBlogs({ fields: ["id", "slug", "title", "updatedAt"] });
 
 
 const posts = [
@@ -24,7 +24,7 @@ const posts = [
 				<h4>{content.title}</h4>
 				{/* <p>{excerpt}</p> */}
 				<p class="date">{new Date(content.updatedAt).toLocaleDateString()}</p>
-				<a href={`/blog/${content.id}/`}>続きを読む</a>
+				<a href={`/blog/${encodeURIComponent(getBlogSlug(content))}/`}>続きを読む</a>
 			</div>
 		))}
 	</div>

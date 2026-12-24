@@ -10,10 +10,16 @@ const client = createClient({
 
 // 型定義
 export type Blog = {
+  slug?: string;
   title: string;
   content: string;
   isPreview?: boolean;
 } & MicroCMSListContent;
+
+// slug が未設定の既存記事は、これまでの ID 付き URL で表示する。
+export function getBlogSlug({ slug, id }: Pick<Blog, "slug" | "id">): string {
+  return slug?.trim() || id;
+}
 
 function shouldIncludePreviewPosts(): boolean {
   if (import.meta.env.CF_PAGES === "1") {
@@ -66,7 +72,7 @@ export const getBlogs = async (queries?: MicroCMSQueries) => {
 export const getAllBlogs = async () => {
   return client.getAllContents<Blog>({
     endpoint: "blogs",
-    queries: blogQueries({ fields: ["id", "title", "content"] }),
+    queries: blogQueries({ fields: ["id", "slug", "title", "content"] }),
   });
 };
 
