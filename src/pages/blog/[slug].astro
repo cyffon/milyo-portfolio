@@ -1,1 +1,24 @@
-This is a Blog Page
+---
+import Layout from '../../layouts/Layout.astro';
+import { getAllBlogs } from '../../libs/microcms';
+
+export async function getStaticPaths() {
+	const blogs = await getAllBlogs();
+	return blogs.map(({ id, title, content }) => ({
+		params: { slug: id },
+		props: { title, content },
+	}));
+}
+
+const { title, content } = Astro.props;
+---
+
+<Layout>
+	<main>
+		<article>
+			<h1>{title}</h1>
+			<div set:html={content} />
+		</article>
+		<a href="/">トップに戻る</a>
+	</main>
+</Layout>

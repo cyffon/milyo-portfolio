@@ -24,7 +24,7 @@ const posts = [
 				<h4>{content.title}</h4>
 				{/* <p>{excerpt}</p> */}
 				<p class="date">{new Date(content.updatedAt).toLocaleDateString()}</p>
-				<a href={content.id}>続きを読む</a>
+				<a href={`/blog/${content.id}/`}>続きを読む</a>
 			</div>
 		))}
 	</div>
