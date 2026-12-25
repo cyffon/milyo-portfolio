@@ -31,16 +31,19 @@ export function getBlogSlug({ slug, id }: Pick<Blog, "slug" | "id">): string {
 }
 
 function shouldIncludePreviewPosts(): boolean {
-  if (import.meta.env.CF_PAGES === "1") {
-    const branch = import.meta.env.CF_PAGES_BRANCH;
-    const productionBranch = import.meta.env.CF_PAGES_PRODUCTION_BRANCH || "main";
+  // Workers Builds と Pages では、ビルド対象のブランチを示す変数名が異なる。
+  const isWorkersBuild = getSecret("WORKERS_CI") === "1";
+  const isPagesBuild = getSecret("CF_PAGES") === "1";
+  if (isWorkersBuild || isPagesBuild) {
+    const branch = getSecret(isWorkersBuild ? "WORKERS_CI_BRANCH" : "CF_PAGES_BRANCH");
+    const productionBranch = getSecret("CF_PAGES_PRODUCTION_BRANCH") || "main";
 
     // ブランチ名が取得できない場合は、誤公開を防ぐため本番と同じ扱いにする。
     if (!branch) {
       return false;
     }
 
-    // Cloudflare Pages では、本番以外のブランチでプレビュー記事を表示する。
+    // 本番以外のブランチでプレビュー記事を表示する。
     return branch !== productionBranch;
   }
 
