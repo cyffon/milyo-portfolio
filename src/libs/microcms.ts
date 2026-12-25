@@ -64,37 +64,16 @@ function blogQueries(queries: MicroCMSQueries = {}): MicroCMSQueries {
   return { ...queries, filters };
 }
 
-const endpoint = import.meta.env.MICROCMS_BLOG_ENDPOINT?.trim() || "blogs";
-
-async function withMissingEndpointFallback<T>(request: Promise<T>, fallback: T): Promise<T> {
-  try {
-    return await request;
-  } catch (error) {
-    if (!(error instanceof Error && "status" in error && error.status === 404)) {
-      throw error;
-    }
-    console.warn(
-      "[microCMS] 記事一覧が 404 のため記事なしで生成します。MICROCMS_SERVICE_DOMAIN と MICROCMS_BLOG_ENDPOINT を確認してください。"
-    );
-    return fallback;
-  }
-}
-
+// API呼び出し
 export const getBlogs = async (queries?: MicroCMSQueries) => {
-  return withMissingEndpointFallback(
-    client.getList<Blog>({ endpoint, queries: blogQueries(queries) }),
-    { contents: [], totalCount: 0, offset: queries?.offset ?? 0, limit: queries?.limit ?? 10 }
-  );
+  return client.getList<Blog>({ endpoint: "blogs", queries: blogQueries(queries) });
 };
 
 export const getAllBlogs = async () => {
-  return withMissingEndpointFallback(
-    client.getAllContents<Blog>({
-      endpoint,
-      queries: blogQueries({ fields: ["id", "slug", "title", "content"] }),
-    }),
-    []
-  );
+  return client.getAllContents<Blog>({
+    endpoint: "blogs",
+    queries: blogQueries({ fields: ["id", "slug", "title", "content"] }),
+  });
 };
 
 export const getBlogDetail = async (
@@ -102,7 +81,7 @@ export const getBlogDetail = async (
   queries?: MicroCMSQueries
 ) => {
   if (includePreview) {
-    return client.getListDetail<Blog>({ endpoint, contentId, queries });
+    return client.getListDetail<Blog>({ endpoint: "blogs", contentId, queries });
   }
 
   // 詳細取得 API では filters が使えないため、一覧 API で ID を絞り込む。
