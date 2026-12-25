@@ -1,0 +1,318 @@
+---
+import { socialLinks } from '../libs/socialLinks';
+---
+
+<header class:list={{ overlay: Astro.url.pathname === '/' }}>
+	<nav aria-label="メインナビゲーション" id="site-nav">
+		<button type="button" aria-label="メニュー" aria-expanded="false" aria-controls="site-menu">
+			<span aria-hidden="true"></span>
+		</button>
+		<ul id="site-menu">
+			<li><a href="/">Home</a></li>
+			<li><a href="/#blog">Blog</a></li>
+			<li>
+				<details>
+					<summary>Links</summary>
+					<ul>
+						{Object.entries(socialLinks).map(([name, url]) => (
+							<li>
+								<a href={url} target="_blank" rel="noopener noreferrer">
+									{name}<span aria-hidden="true">↗</span>
+								</a>
+							</li>
+						))}
+					</ul>
+				</details>
+			</li>
+		</ul>
+	</nav>
+</header>
+
+<script>
+	const nav = document.querySelector<HTMLElement>('#site-nav')!;
+	const button = nav.querySelector('button')!;
+	const links = nav.querySelector('details')!;
+	const desktop = window.matchMedia('(min-width: 48rem)');
+
+	function closeMenu() {
+		button.setAttribute('aria-expanded', 'false');
+		links.open = false;
+	}
+
+	button.addEventListener('click', () => {
+		if (button.getAttribute('aria-expanded') === 'true') {
+			closeMenu();
+		} else {
+			button.setAttribute('aria-expanded', 'true');
+		}
+	});
+
+	// タッチ操作とキーボード操作には details の標準動作を使う。
+	links.addEventListener('pointerenter', (event) => {
+		if (desktop.matches && event.pointerType === 'mouse') {
+			links.open = true;
+		}
+	});
+	links.addEventListener('pointerleave', (event) => {
+		if (desktop.matches && event.pointerType === 'mouse' && !links.querySelector(':focus-visible')) {
+			links.open = false;
+		}
+	});
+
+	nav.addEventListener('keydown', (event) => {
+		if (event.key !== 'Escape') return;
+		if (links.open) {
+			links.open = false;
+			links.querySelector('summary')!.focus();
+		} else if (!desktop.matches) {
+			closeMenu();
+			button.focus();
+		}
+	});
+
+	document.addEventListener('click', (event) => {
+		if (event.target instanceof Element && (!nav.contains(event.target) || event.target.closest('a'))) {
+			closeMenu();
+		}
+	});
+	nav.addEventListener('focusout', (event) => {
+		if (event.relatedTarget instanceof Node && !nav.contains(event.relatedTarget)) {
+			closeMenu();
+		}
+	});
+	desktop.addEventListener('change', closeMenu);
+</script>
+
+<style>
+	header {
+		position: relative;
+		z-index: 10;
+		padding: 1rem min(5%, 3.6rem);
+		background: white;
+	}
+
+	/* トップページでは背景画像に重ね、記事ページでは見出しの上に置く。 */
+	.overlay {
+		position: absolute;
+		inset: 0 0 auto;
+		background: transparent;
+	}
+
+	nav {
+		position: relative;
+		width: fit-content;
+		margin-left: auto;
+		font-weight: 500;
+		--spring: cubic-bezier(0.22, 1.35, 0.35, 1);
+		/* 白い面の内側に光と影を重ねてガラスの縁を作る。 */
+		--glass: linear-gradient(155deg, #fff 12%, #f6f8fc 58%, #fff 94%);
+		--rim:
+			inset 0 2px 2px white,
+			inset 1px 0 2px white,
+			inset 0 -2px 4px rgb(68 88 125 / 14%),
+			inset 0 0 0 1px white;
+		--panel-shadow: var(--rim), 0 2px 5px rgb(22 36 62 / 8%), 0 9px 26px rgb(22 36 62 / 14%);
+		--lens: linear-gradient(150deg, #edf3fc, #dae4f3 52%, #f6faff);
+	}
+
+	button, #site-menu {
+		background: var(--glass);
+		border-radius: 1.6rem;
+		box-shadow: var(--panel-shadow);
+	}
+
+	button {
+		display: grid;
+		place-items: center;
+		width: 3rem;
+		height: 3rem;
+		padding: 0;
+		border: 0;
+		color: inherit;
+		cursor: pointer;
+	}
+
+	button span, button span::before, button span::after {
+		display: block;
+		width: 1.25rem;
+		height: 2px;
+		border-radius: 1px;
+		background: currentColor;
+	}
+
+	button span::before, button span::after {
+		content: '';
+		position: absolute;
+		inset: 0;
+	}
+
+	button span { position: relative; }
+	button span::before { transform: translateY(-6px); }
+	button span::after { transform: translateY(6px); }
+	button[aria-expanded="true"] span { background: transparent; }
+	button[aria-expanded="true"] span::before { transform: rotate(45deg); }
+	button[aria-expanded="true"] span::after { transform: rotate(-45deg); }
+
+	ul {
+		list-style: none;
+		margin: 0;
+		padding: 0;
+	}
+
+	#site-menu {
+		position: absolute;
+		right: 0;
+		top: calc(100% + 0.5rem);
+		width: min(15rem, 85vw);
+		max-height: calc(100dvh - 6rem);
+		overflow-y: auto;
+		padding: 0.5rem;
+	}
+
+	a, summary {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 0.75rem;
+		min-height: 2.75rem;
+		padding-inline: 1rem;
+		border-radius: 2rem;
+		color: inherit;
+		text-decoration: none;
+		cursor: pointer;
+		list-style: none;
+	}
+
+	summary::-webkit-details-marker { display: none; }
+	a:hover, summary:hover, details[open] summary {
+		background: var(--lens);
+		box-shadow: var(--rim);
+	}
+
+	summary::after {
+		content: '';
+		width: 0.4rem;
+		height: 0.4rem;
+		border: solid currentColor;
+		border-width: 0 2px 2px 0;
+		transform: translateY(-2px) rotate(45deg);
+	}
+
+	details[open] summary::after { transform: translateY(2px) rotate(225deg); }
+	details ul { padding-left: 1rem; }
+	a span { color: #666; }
+
+	@media (width < 48rem) {
+		#site-menu {
+			transform-origin: calc(100% - 1.5rem) -0.5rem;
+		}
+
+		button[aria-expanded="false"] + #site-menu {
+			visibility: hidden;
+			pointer-events: none;
+			transform: scale(0.12, 0.04);
+		}
+
+		details::details-content {
+			display: grid;
+			grid-template-rows: 0fr;
+		}
+
+		details[open]::details-content { grid-template-rows: 1fr; }
+		details ul { overflow: hidden; }
+	}
+
+	@media (min-width: 48rem) {
+		button { display: none; }
+
+		#site-menu {
+			position: relative;
+			top: auto;
+			display: grid;
+			grid-template-columns: repeat(3, 1fr);
+			width: auto;
+			max-height: none;
+			overflow: visible;
+			padding: 0.25rem;
+		}
+
+		/* ハイライトの左右の縁を別々に動かして、移動中だけ伸縮させる。 */
+		#site-menu::before {
+			--item-width: calc((100% - 0.5rem) / 3);
+			--offset: calc(var(--item-index, 0) * var(--item-width));
+			content: '';
+			position: absolute;
+			inset-block: 0.25rem;
+			left: calc(0.25rem + var(--offset));
+			right: calc(0.25rem + 2 * var(--item-width) - var(--offset));
+			border-radius: inherit;
+			background: radial-gradient(ellipse at 32% 0%, white, transparent 60%), var(--lens);
+			box-shadow: var(--rim), 0 2px 5px rgb(42 62 98 / 12%);
+			pointer-events: none;
+		}
+
+		header:not(.overlay) { --item-index: 1; }
+		#site-menu:has(> li:first-child:is(:hover, :focus-within)) { --item-index: 0; }
+		#site-menu:has(> li:nth-child(2):is(:hover, :focus-within)) { --item-index: 1; }
+		#site-menu:has(details[open]) { --item-index: 2; }
+
+		#site-menu > li > a, #site-menu summary {
+			position: relative;
+			justify-content: center;
+			background: none;
+			box-shadow: none;
+		}
+
+		details { position: relative; }
+
+		details ul {
+			position: absolute;
+			right: -0.25rem;
+			top: 100%;
+			width: 10rem;
+			padding: 0.5rem;
+			transform-origin: 75% 0;
+			background: var(--glass);
+			border-radius: 1.6rem;
+			box-shadow: var(--panel-shadow);
+		}
+
+		details:not([open]) ul {
+			pointer-events: none;
+			transform: scale(0.5, 0.1);
+		}
+	}
+
+	@media (prefers-reduced-motion: no-preference) {
+		button, button span::before, button span::after, summary::after, a, summary, a span {
+			transition: transform 360ms var(--spring);
+		}
+
+		button:active, a:active, summary:active {
+			transform: scale(0.92);
+			transition-duration: 90ms;
+		}
+
+		a:hover span { transform: translate(2px, -2px); }
+
+		@media (width < 48rem) {
+			details::details-content {
+				transition: grid-template-rows 280ms ease, content-visibility 280ms allow-discrete;
+			}
+			#site-menu { transition: transform 400ms var(--spring); }
+			button[aria-expanded="false"] + #site-menu {
+				transition: transform 180ms ease-in, visibility 0s 180ms;
+			}
+		}
+
+		@media (min-width: 48rem) {
+			#site-menu::before {
+				transition: left 420ms cubic-bezier(0.25, 1.12, 0.4, 1),
+					right 320ms cubic-bezier(0.25, 1.12, 0.4, 1);
+			}
+			details::details-content { transition: content-visibility 180ms allow-discrete; }
+			details ul { transition: transform 360ms var(--spring); }
+			details:not([open]) ul { transition: transform 180ms ease-in; }
+		}
+	}
+</style>
