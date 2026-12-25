@@ -1,6 +1,7 @@
 ---
 import Layout from '../../layouts/Layout.astro';
 import PageContent from '../../components/PageContent.astro';
+import Profile from '../../components/Profile.astro';
 import { getAllBlogs, getBlogSlug } from '../../libs/microcms';
 
 export async function getStaticPaths() {
@@ -21,7 +22,9 @@ const { title, content } = Astro.props;
 			<div class="article-body" set:html={content} />
 			<a class="back-link" href="/blog/">記事一覧に戻る</a>
 		</article>
-		<aside slot="sidebar" aria-hidden="true"></aside>
+		<aside slot="sidebar" class="author-card" aria-label="著者プロフィール">
+			<Profile variant="sidebar" />
+		</aside>
 	</PageContent>
 </Layout>
 
@@ -65,13 +68,8 @@ const { title, content } = Astro.props;
 		color: inherit;
 	}
 
-	aside {
-		min-height: 16rem;
-	}
-
-	@media (width < 48rem) {
-		aside:empty {
-			display: none;
-		}
+	aside.author-card {
+		padding: 0;
+		overflow: hidden;
 	}
 </style>
