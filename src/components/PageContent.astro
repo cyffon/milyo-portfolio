@@ -1,0 +1,39 @@
+<main class:list={['container', { 'with-sidebar': Astro.slots.has('sidebar') }]}>
+	<slot />
+	<slot name="sidebar" />
+</main>
+
+<style>
+	.container {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		gap: 24px;
+		max-width: 72rem;
+		margin-inline: auto;
+		padding: 24px 0;
+		overflow-wrap: anywhere;
+	}
+
+	/* 各ページから渡された直下のブロックを共通のカードにする。 */
+	.container > :global(*) {
+		box-sizing: border-box;
+		min-width: 0;
+		padding: 20px 5%;
+		border-radius: 16px;
+		box-shadow: 0 0 10px rgb(0 0 0 / 10%);
+		background: #fff;
+	}
+
+	@media (min-width: 48rem) {
+		.container {
+			padding: 50px 0;
+			gap: 50px;
+		}
+
+		.with-sidebar {
+			grid-template-columns: minmax(0, 1fr) clamp(14rem, 25%, 18rem);
+			align-items: start;
+			gap: 24px;
+		}
+	}
+</style>

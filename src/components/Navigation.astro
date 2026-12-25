@@ -1,15 +1,18 @@
 ---
 import { socialLinks } from '../libs/socialLinks';
+
+const isHome = Astro.url.pathname === '/';
+const isBlogIndex = Astro.url.pathname === '/blog/' || Astro.url.pathname === '/blog';
 ---
 
-<header class:list={{ overlay: Astro.url.pathname === '/' }}>
+<header class:list={{ overlay: isHome || isBlogIndex, 'blog-active': !isHome }}>
 	<nav aria-label="メインナビゲーション" id="site-nav">
 		<button type="button" aria-label="メニュー" aria-expanded="false" aria-controls="site-menu">
 			<span aria-hidden="true"></span>
 		</button>
 		<ul id="site-menu">
-			<li><a href="/">Home</a></li>
-			<li><a href="/#blog">Blog</a></li>
+			<li><a href="/" aria-current={isHome ? 'page' : undefined}>Home</a></li>
+			<li><a href="/blog/" aria-current={isBlogIndex ? 'page' : undefined}>Blog</a></li>
 			<li>
 				<details>
 					<summary>Links</summary>
@@ -251,7 +254,7 @@ import { socialLinks } from '../libs/socialLinks';
 			pointer-events: none;
 		}
 
-		header:not(.overlay) { --item-index: 1; }
+		.blog-active { --item-index: 1; }
 		#site-menu:has(> li:first-child:is(:hover, :focus-within)) { --item-index: 0; }
 		#site-menu:has(> li:nth-child(2):is(:hover, :focus-within)) { --item-index: 1; }
 		#site-menu:has(details[open]) { --item-index: 2; }
