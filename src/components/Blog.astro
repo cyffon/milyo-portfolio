@@ -1,39 +1,44 @@
 ---
-import { getBlogs, getBlogSlug } from '../libs/microcms';
-import type { Blog } from '../libs/microcms';
-const res = await getBlogs({ fields: ["id", "slug", "title", "updatedAt"] });
+import { getAllBlogs, getBlogs, getBlogSlug } from '../libs/microcms';
 
+interface Props {
+	id?: string;
+	archive?: boolean;
+}
 
-const posts = [
-	{
-		title: 'タイトル',
-		excerpt: 'リード文リード文リード文リード文リード文リード文リード文リード文リード文',
-		date: 'yyyy/mm/dd',
-		url: '#',
-	},
-];
+const { archive = false, ...attributes } = Astro.props;
+const fields = ['id', 'slug', 'title', 'updatedAt'];
+const posts = archive ? await getAllBlogs(fields) : (await getBlogs({ fields })).contents;
+const Heading = archive ? 'h3' : 'h4';
 ---
 
-<div class="blog" {...Astro.props}>
-	<h2>News <span style="font-size: 0.65em;">(≒ Blog)</span></h2>
-	<h3>Recently Posted</h3>
+<div class="blog" {...attributes}>
+	{archive ? (
+		<h2>記事一覧</h2>
+	) : (
+		<>
+			<h2>News <span style="font-size: 0.65em;">(≒ Blog)</span></h2>
+			<h3>Recently Posted</h3>
+		</>
+	)}
 
 	<div>
-		{res.contents.map((content: Blog) => (
+		{posts.length === 0 && <p>公開中の記事はありません。</p>}
+		{posts.map((content) => (
 			<div class="blog-card">
-				<h4>{content.title}</h4>
-				{/* <p>{excerpt}</p> */}
-				<p class="date">{new Date(content.updatedAt).toLocaleDateString()}</p>
-				<a href={`/blog/${encodeURIComponent(getBlogSlug(content))}/`}>続きを読む</a>
+				<Heading>{content.title}</Heading>
+				<p class="date">{new Date(content.updatedAt).toLocaleDateString('ja-JP', { timeZone: 'Asia/Tokyo' })}</p>
+				<a href={`/blog/${encodeURIComponent(getBlogSlug(content))}/`} aria-label={`${content.title}の続きを読む`}>続きを読む</a>
 			</div>
 		))}
 	</div>
+	{!archive && <a href="/blog/">記事一覧へ</a>}
 </div>
 
 <style lang="scss">
 	.blog {
 		.blog-card {
-			h4 {
+			h3, h4 {
 				margin: 0;
 			}
 			.date {

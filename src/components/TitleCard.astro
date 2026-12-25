@@ -1,26 +1,33 @@
 ---
 import { socialLinks } from '../libs/socialLinks';
+
+interface Props {
+	title?: string;
+}
+
+const { title } = Astro.props;
 ---
 
-<div class="title-card">
+<div class:list={['title-card', { compact: title }]}>
 	<div class="box">
-		<div class="box-content">
-			<div class="icon">
-
-			</div>
-
-			<div class="texts">
-				<h1>Milyo</h1>
-				<p>技術好きなただの一般人。<br>ソフトウェア開発・自宅鯖・動画編集など。</p>
-				<div class="link-list">
-					<ul>
-						<li><a href={socialLinks.GitHub} target="_blank" rel="noopener noreferrer">GitHub</a></li>
-						<li><a href={socialLinks.Twitter} target="_blank" rel="noopener noreferrer">Twitter</a></li>
-						<li><a href={socialLinks.Qiita} target="_blank" rel="noopener noreferrer">Qiita</a></li>
-					</ul>
+		{title ? (
+			<h1>{title}</h1>
+		) : (
+			<div class="box-content">
+				<div class="icon"></div>
+				<div class="texts">
+					<h1>Milyo</h1>
+					<p>技術好きなただの一般人。<br />ソフトウェア開発・自宅鯖・動画編集など。</p>
+					<div class="link-list">
+						<ul>
+							<li><a href={socialLinks.GitHub} target="_blank" rel="noopener noreferrer">GitHub</a></li>
+							<li><a href={socialLinks.Twitter} target="_blank" rel="noopener noreferrer">Twitter</a></li>
+							<li><a href={socialLinks.Qiita} target="_blank" rel="noopener noreferrer">Qiita</a></li>
+						</ul>
+					</div>
 				</div>
 			</div>
-		</div>
+		)}
 	</div>
 </div>
 
@@ -31,6 +38,20 @@ import { socialLinks } from '../libs/socialLinks';
 		color: white;
 		min-height: 65vh;
 		min-height: 65svh;
+
+		&.compact {
+			min-height: 0;
+			background-position: center 65%;
+
+			.box {
+				padding-block: clamp(6rem, 16svh, 10rem) clamp(2rem, 6svh, 4rem);
+			}
+
+			h1 {
+				margin: 0;
+				font-size: clamp(2rem, 5vw, 3.5rem);
+			}
+		}
 
 		.box {
 			box-sizing: border-box;

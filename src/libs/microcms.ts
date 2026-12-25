@@ -81,10 +81,10 @@ export const getBlogs = async (queries?: MicroCMSQueries) => {
   return client.getList<Blog>({ endpoint: "blogs", queries: blogQueries(queries) });
 };
 
-export const getAllBlogs = async () => {
+export const getAllBlogs = async (fields: string[] = ["id", "slug", "title", "content"]) => {
   return client.getAllContents<Blog>({
     endpoint: "blogs",
-    queries: blogQueries({ fields: ["id", "slug", "title", "content"] }),
+    queries: blogQueries({ fields }),
   });
 };
 
