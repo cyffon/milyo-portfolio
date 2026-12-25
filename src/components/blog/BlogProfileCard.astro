@@ -1,0 +1,47 @@
+---
+import ProfileIcon from '../common/ProfileIcon.astro';
+import { profile } from '../../libs/profile';
+---
+
+<div class="title-card compact">
+	<div class="box">
+		<div class="profile blog">
+			<ProfileIcon linkToHome />
+			<div class="bio">
+				<h1>{profile.name}'s Blog</h1>
+				<p>{profile.tagline}</p>
+			</div>
+		</div>
+	</div>
+</div>
+
+<style>
+	.title-card {
+		background-image:
+			linear-gradient(90deg, rgb(2 14 44 / 48%), transparent 85%),
+			url('../../assets/title-card-bg.webp');
+		background-position: center 65%;
+		background-size: cover;
+		color: white;
+	}
+
+	.box {
+		box-sizing: border-box;
+		max-width: 72rem;
+		margin-inline: auto;
+		padding-block: clamp(6rem, 16svh, 10rem) clamp(2rem, 6svh, 4rem);
+		padding-inline: min(5%, 3.6rem);
+	}
+
+	.blog {
+		--avatar-size: clamp(4rem, 9vw, 5rem);
+		display: flex;
+		align-items: center;
+		gap: clamp(0.875rem, 3vw, 1.5rem);
+		text-shadow: 0 2px 8px rgb(0 12 40 / 55%);
+	}
+
+	h1, p { margin: 0; }
+	h1 { font-size: clamp(1.75rem, 5vw, 3rem); }
+	p { font-size: clamp(0.875rem, 2vw, 1rem); }
+</style>
