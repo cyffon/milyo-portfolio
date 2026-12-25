@@ -1,7 +1,7 @@
 ---
 import Layout from '../../layouts/Layout.astro';
-import PageContent from '../../components/PageContent.astro';
-import Profile from '../../components/Profile.astro';
+import PageContent from '../../components/common/PageContent.astro';
+import SidebarProfile from '../../components/blog/sidebar/SidebarProfile.astro';
 import { getAllBlogs, getBlogSlug } from '../../libs/microcms';
 
 export async function getStaticPaths() {
@@ -23,7 +23,7 @@ const { title, content } = Astro.props;
 			<a class="back-link" href="/blog/">記事一覧に戻る</a>
 		</article>
 		<aside slot="sidebar" class="author-card" aria-label="著者プロフィール">
-			<Profile variant="sidebar" />
+			<SidebarProfile />
 		</aside>
 	</PageContent>
 </Layout>

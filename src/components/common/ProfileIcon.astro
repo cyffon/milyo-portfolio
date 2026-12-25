@@ -1,0 +1,32 @@
+---
+import { profile } from '../../libs/profile';
+
+interface Props {
+	linkToHome?: boolean;
+}
+
+const { linkToHome = false } = Astro.props;
+---
+
+{linkToHome ? (
+	<a class="avatar" href="/" aria-label={`${profile.name}のホームへ`}></a>
+) : (
+	<span class="avatar"></span>
+)}
+
+<style>
+	.avatar {
+		display: block;
+		flex: none;
+		width: var(--avatar-size);
+		height: var(--avatar-size);
+		margin: var(--avatar-margin, 0);
+		border-radius: 50%;
+		background: white;
+	}
+
+	@media (prefers-reduced-motion: no-preference) {
+		a.avatar { transition: transform 300ms cubic-bezier(0.22, 1.35, 0.35, 1); }
+		a.avatar:is(:hover, :focus-visible) { transform: scale(1.06); }
+	}
+</style>
