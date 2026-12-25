@@ -3,9 +3,18 @@ import { getSecret } from "astro:env/server";
 import type { MicroCMSQueries, MicroCMSListContent } from "microcms-js-sdk";
 import { createClient } from "microcms-js-sdk";
 
+// 静的生成時に接続情報を確認し、ログには不足した変数名だけを出す。
+function requireMicroCMSSecret(name: string): string {
+  const value = getSecret(name)?.trim();
+  if (!value) {
+    throw new Error(`[microCMS] ビルド環境で ${name} が未設定または空です。`);
+  }
+  return value;
+}
+
 const client = createClient({
-  serviceDomain: import.meta.env.MICROCMS_SERVICE_DOMAIN,
-  apiKey: import.meta.env.MICROCMS_API_KEY,
+  serviceDomain: requireMicroCMSSecret("MICROCMS_SERVICE_DOMAIN"),
+  apiKey: requireMicroCMSSecret("MICROCMS_API_KEY"),
 });
 
 // 型定義
