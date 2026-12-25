@@ -22,3 +22,26 @@ const { title, content } = Astro.props;
 		<a href="/">トップに戻る</a>
 	</main>
 </Layout>
+
+<style lang="scss">
+	article {
+		background: #fff;
+		padding: 20px;
+
+		/* set:html で挿入された画像にも記事内のスタイルを適用する。 */
+		:global(img) {
+			max-width: 100%;
+			height: auto;
+		}
+		:global(a),
+		:global(a u) {
+			color: #333;
+			// text-decoration: none;
+		}
+	}
+
+	a {
+		text-decoration: underline;
+		color: #333;
+	}
+</style>
