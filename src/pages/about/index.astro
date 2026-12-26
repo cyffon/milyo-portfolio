@@ -1,0 +1,259 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import PageContent from '../../components/common/PageContent.astro';
+import AboutProfileCard from '../../components/about/AboutProfileCard.astro';
+---
+
+<Layout title="About">
+	<AboutProfileCard />
+	<PageContent>
+		<section>
+			<h2>私について</h2>
+			<p>ソフトウェア開発をしたり、サーバーをいじったり、ガジェットをいじったり、動画編集をして楽しんでいます。</p>
+			<p>イラストを練習しているのですがなかなか難しい...。</p>
+		</section>
+
+		<section>
+			<h2>Interests</h2>
+			<div class="grid">
+				<section class="group">
+					<h3>技術系</h3>
+					<ul>
+						<li>プログラミング</li>
+						<li>自宅鯖</li>
+						<li>ガジェット</li>
+						<li>ジャンク漁り</li>
+						<li>カスタムROM</li>
+					</ul>
+				</section>
+				<section class="group">
+					<h3>創作系</h3>
+					<ul>
+						<li>動画編集</li>
+						<li>DTM</li>
+						<li>イラスト</li>
+						<li>3DCG</li>
+					</ul>
+				</section>
+				<section class="group">
+					<h3>ゲーム</h3>
+					<ul>
+						<li>東方Project</li>
+						<li>ブルアカ</li>
+						<li>Minecraft<br>未だに1.7.10や1.12.2で遊んでます（）</li>
+						<li>学マス</li>
+						<li>Cities: Skylines</li>
+					</ul>
+				</section>
+				<section class="group">
+					<h3>アニメ</h3>
+					<ul>
+						<li>ごちうさ</li>
+						<li>俺の妹がこんなに可愛いわけがない</li>
+						<li>エロマンガ先生</li>
+						<li>ノーゲーム・ノーライフ</li>
+						<li>メイドラゴン</li>
+						<li>NEW GAME!</li>
+					</ul>
+				</section>
+			</div>
+			<p>などなど...</p>
+		</section>
+
+		<section class="equipment">
+			<h2>使用機材</h2>
+			<ul>
+				<li>メインPC (自作PC)</li>
+				<li>AQUOS R7 (ジャンク品)</li>
+				<li>D-01J (カスタムROMで延命)</li>
+				<li>XPPen Deco 01 V2 (ペンタブ)</li>
+				<li>RTX 1200</li>
+				<li>Raspberry Pi 4</li>
+				<li>ESP32C6</li>
+				<li>後述のPCたち</li>
+			</ul>
+			<p>などなど...</p>
+		</section>
+
+		<section>
+			<h2>PC & Servers</h2>
+			<div class="grid">
+				<section class="group">
+					<h3>メインPC (自作PC)</h3>
+					<p>開発・動画編集・ゲーム・アニメ視聴など</p>
+					<ul>
+						<li>CPU: AMD Ryzen 9 7950X</li>
+						<li>GPU: NVIDIA GeForce RTX 3060 Ti</li>
+						<li>RAM: 64GB DDR5-5600</li>
+						<li>Storage: 2TB+1TB+256GB NVMe SSD + 1TB HDD</li>
+					</ul>
+				</section>
+				<section class="group">
+					<h3>Proxmox VE鯖 (Mac mini late2012)</h3>
+					<p>PVEで仮想化、Discord Botや死活管理鯖など</p>
+					<ul>
+						<li>CPU: Intel Core i7-3615qm</li>
+						<li>GPU: Intel HD Graphics 4000</li>
+						<li>RAM: 16GB DDR3-1600</li>
+						<li>Storage: 256GB SATA SSD</li>
+					</ul>
+				</section>
+				<section class="group">
+					<h3>写真管理鯖 兼 BTスピーカー (MacBook Pro late2021)</h3>
+					<p>immichを使って写真を管理してます。<br>Raspberry PiをUSB Gadget化・Bluetoothレシーバー化し接続することで、Bluetoothスピーカーとして改造されました。</p>
+					<ul>
+						<li>CPU: Apple M1 Pro</li>
+						<li>GPU: Apple M1 Pro</li>
+						<li>RAM: 32GB</li>
+						<li>Storage: 1TB SSD</li>
+					</ul>
+				</section>
+				<section class="group">
+					<h3>ファイル鯖 (自作PC)</h3>
+					<p>写真鯖などのデータが保管されています。</p>
+					<ul>
+						<li>CPU: Intel Celeron G3930</li>
+						<li>GPU: Intel HD Graphics 610</li>
+						<li>RAM: 8GB</li>
+						<li>Storage: 256GB SSD + 2TB HDD*2 (RAID1)</li>
+					</ul>
+				</section>
+			</div>
+		</section>
+
+		<section>
+			<h2>Software & Tools</h2>
+			<div class="grid tools">
+				<section class="group">
+					<h3>OS</h3>
+					<ul>
+						<li>Windows11 Home</li>
+						<li>Windows10 Pro</li>
+						<li>Ubuntu</li>
+						<li>macOS Sequoia</li>
+					</ul>
+				</section>
+				<section class="group">
+					<h3>開発</h3>
+					<ul>
+						<li>Visual Studio Code</li>
+						<li>Visual Studio</li>
+						<li>Unity</li>
+						<li>Node.js</li>
+						<li>Astro</li>
+					</ul>
+					<details>
+						<summary><span>もっと見る</span><span>閉じる</span></summary>
+						<ul>
+							<li>React</li>
+							<li>Next.js</li>
+							<li>Express.js</li>
+							<li>Cloudflare Pages</li>
+							<li>Firebase</li>
+							<li>Discord.js</li>
+							<li>Git</li>
+							<li>MicroCMS</li>
+							<li>Google Analytics</li>
+							<li>Google SearchConsole</li>
+							<li>Codex</li>
+						</ul>
+					</details>
+				</section>
+				<section class="group">
+					<h3>サーバー</h3>
+					<ul>
+						<li>Proxmox VE</li>
+						<li>TrueNAS</li>
+						<li>Docker</li>
+						<li>immich</li>
+						<li>Minecraft鯖(昔)</li>
+						<li>WordPress(昔)</li>
+					</ul>
+				</section>
+				<section class="group">
+					<h3>画像・映像制作</h3>
+					<ul>
+						<li>Photoshop</li>
+						<li>After Effects</li>
+						<li>Premiere Pro</li>
+						<li>Clip Studio Paint</li>
+						<li>Lightroom Classic</li>
+					</ul>
+				</section>
+				<section class="group">
+					<h3>3DCG・3DCAD</h3>
+					<ul>
+						<li>Blender</li>
+						<li>Autodesk Fusion</li>
+						<li>Bambu Studio</li>
+					</ul>
+				</section>
+				<section class="group">
+					<h3>音声制作</h3>
+					<ul>
+						<li>FL Studio</li>
+						<li>Synthesizer V</li>
+						<li>REAPER</li>
+						<li>VOICEVOX</li>
+					</ul>
+				</section>
+			</div>
+		</section>
+	</PageContent>
+</Layout>
+
+<style>
+	.grid {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr);
+		gap: 20px;
+	}
+
+	.group {
+		min-width: 0;
+		background: #f5f5f5;
+		padding: 20px;
+		border-radius: 16px;
+	}
+
+	.group h3 {
+		margin: 0 0 10px;
+	}
+
+	.group ul {
+		margin: 0;
+		padding-inline-start: 1.25rem;
+	}
+
+	summary {
+		cursor: pointer;
+		padding-block: 0.5rem;
+		color: #34527a;
+	}
+
+	details[open] summary span:first-child,
+	details:not([open]) summary span:last-child {
+		display: none;
+	}
+
+	@media (min-width: 48rem) {
+		.grid {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
+
+		.equipment ul {
+			columns: 2;
+			column-gap: 2rem;
+		}
+
+		.equipment li {
+			break-inside: avoid;
+		}
+	}
+
+	@media (min-width: 64rem) {
+		.tools {
+			grid-template-columns: repeat(3, minmax(0, 1fr));
+		}
+	}
+</style>

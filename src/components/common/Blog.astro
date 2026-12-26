@@ -1,5 +1,6 @@
 ---
-import { getAllBlogs, getBlogs, getBlogSlug } from '../libs/microcms';
+import { getAllBlogs, getBlogs, getBlogSlug } from '../../libs/microcms';
+import type { Blog } from '../../libs/microcms';
 
 interface Props {
 	id?: string;
@@ -24,7 +25,7 @@ const Heading = archive ? 'h3' : 'h4';
 
 	<div>
 		{posts.length === 0 && <p>公開中の記事はありません。</p>}
-		{posts.map((content) => (
+		{posts.map((content: Blog) => (
 			<div class="blog-card">
 				<Heading>{content.title}</Heading>
 				<p class="date">{new Date(content.updatedAt).toLocaleDateString('ja-JP', { timeZone: 'Asia/Tokyo' })}</p>

@@ -1,0 +1,20 @@
+---
+interface Props {
+	name: string;
+	link: string;
+}
+
+const { name, link, ...attributes } = Astro.props;
+const external = /^https?:\/\//i.test(link);
+const current = Astro.url.pathname.replace(/\/$/, '') === link.replace(/\/$/, '');
+---
+
+<a
+	{...attributes}
+	href={link}
+	aria-current={current ? 'page' : undefined}
+	target={external ? '_blank' : undefined}
+	rel={external ? 'noopener noreferrer' : undefined}
+>
+	{name}{external && <span aria-hidden="true">↗</span>}
+</a>

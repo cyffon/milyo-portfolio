@@ -1,0 +1,64 @@
+---
+import ProfileIcon from '../common/ProfileIcon.astro';
+import { profile } from '../../libs/profile';
+import { profileLinks } from '../../libs/socialLinks';
+---
+
+<div class="title-card">
+	<div class="box">
+		<div class="profile home">
+			<ProfileIcon />
+			<div class="bio">
+				<h1>{profile.name}</h1>
+				<p>{profile.tagline}<br />{profile.description}</p>
+				<ul class="link-list">
+					{profileLinks.map(({ name, url }) => (
+						<li><a href={url} target="_blank" rel="noopener noreferrer">{name}</a></li>
+					))}
+				</ul>
+			</div>
+		</div>
+	</div>
+</div>
+
+<style>
+	.title-card {
+		background: var(--profile-bg-image) bottom center / cover;
+		color: white;
+		min-height: 65vh;
+		min-height: 65svh;
+	}
+
+	.box {
+		box-sizing: border-box;
+		max-width: 72rem;
+		margin-inline: auto;
+		padding: min(10%, 7.2rem) min(5%, 3.6rem) 20px;
+	}
+
+	.home {
+		--avatar-size: 120px;
+		--avatar-margin: 25px 0 15px;
+	}
+
+	.bio { margin-left: 1%; }
+	h1, p { margin: 0; }
+	h1 { font-size: 2rem; }
+
+	.link-list {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 10px;
+		margin: 0;
+		list-style: none;
+		padding: 20px 0;
+	}
+
+	.link-list a {
+		color: inherit;
+		text-decoration: none;
+		text-underline-offset: 0.25em;
+	}
+
+	.link-list a:hover { text-decoration: underline; }
+</style>
