@@ -27,9 +27,8 @@ const Heading = archive ? 'h3' : 'h4';
 		{posts.length === 0 && <p>公開中の記事はありません。</p>}
 		{posts.map((content: Blog) => (
 			<div class="blog-card">
-				<Heading>{content.title}</Heading>
+				<Heading><a href={`/blog/${encodeURIComponent(getBlogSlug(content))}/`}>{content.title}</a></Heading>
 				<p class="date">{new Date(content.updatedAt).toLocaleDateString('ja-JP', { timeZone: 'Asia/Tokyo' })}</p>
-				<a href={`/blog/${encodeURIComponent(getBlogSlug(content))}/`} aria-label={`${content.title}の続きを読む`}>続きを読む</a>
 			</div>
 		))}
 	</div>
@@ -41,6 +40,10 @@ const Heading = archive ? 'h3' : 'h4';
 		.blog-card {
 			h3, h4 {
 				margin: 0;
+			}
+			a {
+				color: inherit;
+				text-underline-offset: 0.2em;
 			}
 			.date {
 				text-align: right;
