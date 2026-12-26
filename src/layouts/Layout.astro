@@ -2,7 +2,6 @@
 import { Image } from "astro:assets";
 import astroLogo from "../assets/astro.svg";
 import Navigation from "../components/common/Navigation.astro";
-import WaveBackground from "../components/common/WaveBackground.astro";
 
 interface Props {
 	title?: string;
@@ -28,7 +27,6 @@ const { title } = Astro.props;
 		/>
 	</head>
 	<body>
-		<WaveBackground />
 		<Navigation />
 		<slot />
 
@@ -54,7 +52,6 @@ const { title } = Astro.props;
 		--font-mono: "IBM Plex Mono", "Zen Maru Gothic", monospace;
 		--profile-bg-image: url('../assets/title-card-bg.webp');
 
-		isolation: isolate;
 		font-family: var(--font-main);
 		font-weight: 400;
 		line-height: 1.8;
