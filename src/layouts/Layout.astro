@@ -12,6 +12,10 @@ const { title } = Astro.props;
 const gTagId = import.meta.env.PUBLIC_GTAG_ID;
 // 本番ビルドかつタグIDが設定されている場合のみ有効化
 const enableAnalytics = import.meta.env.PROD && !!gTagId;
+
+const GSCId = import.meta.env.PUBLIC_GSC_ID;
+// 本番ビルドかつGSC IDが設定されている場合のみ有効化
+const enableGSC = import.meta.env.PROD && !!GSCId;
 ---
 
 <!doctype html>
@@ -29,6 +33,7 @@ const enableAnalytics = import.meta.env.PROD && !!gTagId;
 			href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400&family=Space+Grotesk:wght@400;500;600&family=Zen+Maru+Gothic:wght@400;500&display=swap"
 			rel="stylesheet"
 		/>
+		{enableGSC && <meta name="google-site-verification" content={GSCId} />}
 
 		{enableAnalytics && (
 			<>
