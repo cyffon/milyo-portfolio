@@ -10,6 +10,8 @@ interface Props {
 const { title } = Astro.props;
 
 const gTagId = import.meta.env.PUBLIC_GTAG_ID;
+// 本番ビルドかつタグIDが設定されている場合のみ有効化
+const enableAnalytics = import.meta.env.PROD && !!gTagId;
 ---
 
 <!doctype html>
@@ -28,7 +30,7 @@ const gTagId = import.meta.env.PUBLIC_GTAG_ID;
 			rel="stylesheet"
 		/>
 
-		{import.meta.env.PROD && import.meta.env.MODE !== 'development' && gTagId && (
+		{enableAnalytics && (
 			<>
 				<script is:inline async src={`https://www.googletagmanager.com/gtm.js?id=${gTagId}`}></script>
 				<script is:inline>
@@ -40,6 +42,17 @@ const gTagId = import.meta.env.PUBLIC_GTAG_ID;
 		)}
 	</head>
 	<body>
+		{enableAnalytics && (
+			<noscript>
+					<iframe
+							src={`https://www.googletagmanager.com/ns.html?id=${gTagId}`}
+							height="0"
+							width="0"
+							style="display:none;visibility:hidden"
+					></iframe>
+			</noscript>
+		)}
+
 		<Navigation />
 		<slot />
 
