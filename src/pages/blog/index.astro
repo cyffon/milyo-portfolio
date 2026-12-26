@@ -1,12 +1,12 @@
 ---
 import Layout from '../../layouts/Layout.astro';
-import TitleCard from '../../components/TitleCard.astro';
-import PageContent from '../../components/PageContent.astro';
-import Blog from '../../components/Blog.astro';
+import BlogProfileCard from '../../components/blog/BlogProfileCard.astro';
+import PageContent from '../../components/common/PageContent.astro';
+import Blog from '../../components/common/Blog.astro';
 ---
 
 <Layout title="Blog">
-	<TitleCard variant="blog" />
+	<BlogProfileCard />
 	<PageContent>
 		<Blog archive />
 	</PageContent>
