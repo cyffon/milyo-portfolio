@@ -15,6 +15,7 @@ const { title, description, ogType = 'website' } = Astro.props;
 const pageTitle = `${title} | ${profile.name}`;
 // サイトマップと内部リンクに合わせて、ページの正規URLは末尾を / にそろえる。
 const canonicalUrl = new URL(Astro.url.pathname.replace(/\/?$/, '/'), Astro.site).href;
+const profileBackground = `url("${titleCardBackground.src}")`;
 const socialImage = await getImage({ src: titleCardBackground, width: 1200, format: 'jpeg' });
 const socialImageUrl = new URL(socialImage.src, Astro.site).href;
 
@@ -68,7 +69,7 @@ const enableGSC = import.meta.env.PROD && !!GSCId;
 			</>
 		)}
 	</head>
-	<body>
+	<body style={{ '--profile-bg-image': profileBackground }}>
 		{enableAnalytics && (
 			<noscript>
 					<iframe
@@ -103,7 +104,6 @@ const enableGSC = import.meta.env.PROD && !!GSCId;
 	body {
 		--font-main: "Space Grotesk", "Zen Maru Gothic", sans-serif;
 		--font-mono: "IBM Plex Mono", "Zen Maru Gothic", monospace;
-		--profile-bg-image: url('../assets/title-card-bg.webp');
 
 		font-family: var(--font-main);
 		font-weight: 400;
