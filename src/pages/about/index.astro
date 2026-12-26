@@ -141,18 +141,23 @@ import AboutProfileCard from '../../components/about/AboutProfileCard.astro';
 						<li>Unity</li>
 						<li>Node.js</li>
 						<li>Astro</li>
-						<li>React</li>
-						<li>Next.js</li>
-						<li>Express.js</li>
-						<li>Cloudflare Pages</li>
-            <li>Firebase</li>
-						<li>Discord.js</li>
-            <li>Git</li>
-            <li>MicroCMS</li>
-            <li>Google Analytics</li>
-            <li>Google SearchConsole</li>
-						<li>Codex</li>
 					</ul>
+					<details>
+						<summary><span>もっと見る</span><span>閉じる</span></summary>
+						<ul>
+							<li>React</li>
+							<li>Next.js</li>
+							<li>Express.js</li>
+							<li>Cloudflare Pages</li>
+							<li>Firebase</li>
+							<li>Discord.js</li>
+							<li>Git</li>
+							<li>MicroCMS</li>
+							<li>Google Analytics</li>
+							<li>Google SearchConsole</li>
+							<li>Codex</li>
+						</ul>
+					</details>
 				</section>
 				<section class="group">
 					<h3>サーバー</h3>
@@ -218,6 +223,17 @@ import AboutProfileCard from '../../components/about/AboutProfileCard.astro';
 	.group ul {
 		margin: 0;
 		padding-inline-start: 1.25rem;
+	}
+
+	summary {
+		cursor: pointer;
+		padding-block: 0.5rem;
+		color: #34527a;
+	}
+
+	details[open] summary span:first-child,
+	details:not([open]) summary span:last-child {
+		display: none;
 	}
 
 	@media (min-width: 48rem) {
